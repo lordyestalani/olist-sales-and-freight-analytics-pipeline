@@ -1,8 +1,6 @@
 # Olist Sales and Freight Pipeline
 
-![Python][tech-python] ![DuckDB SQL][tech-duckdb-sql] ![Parquet][tech-parquet] ![Apache Airflow][tech-apache-airflow] ![Docker Compose][tech-docker-compose] ![Power BI][tech-power-bi]
-
-**Power BI model** ![DAX][tech-dax] ![Power Query][tech-power-query]
+![Python][tech-python] ![DuckDB SQL][tech-duckdb-sql] ![Parquet][tech-parquet] ![Apache Airflow][tech-apache-airflow] ![Docker Compose][tech-docker-compose] ![Power BI][tech-power-bi] ![DAX][tech-dax] ![Power Query][tech-power-query]
 
 A local data engineering demo built with Python, DuckDB SQL, and Parquet. It turns five CSVs from the Brazilian E-Commerce Public Dataset by Olist into reports on product sales and freight charges.
 
@@ -102,6 +100,11 @@ The original CSVs are in [`data/source/`](data/source/).
 | Gold | [`aggregate.py`](aggregate.py) | Sums merchandise sales and freight charges for delivered items. Writes one row per purchase month, product category, and customer state to `data/gold/monthly_category_state_sales.parquet`. |
 
 [`run.py`](run.py) accepts a purchase month in `YYYY-MM` format and runs the three stages in order. Silver uses the English category label when available, falls back to the original label, and uses `unknown` when the category is missing.
+
+## How the stack is used
+
+- **Transform and store.** Python runs the pipeline stages, DuckDB SQL filters, joins, and aggregates orders, and Parquet stores the Silver and Gold outputs.
+- **Orchestrate and report.** Apache Airflow schedules month-by-month backfills inside Docker Compose. In Power BI, Power Query loads the embedded Gold snapshot and DAX defines report measures.
 
 ## Business questions
 
