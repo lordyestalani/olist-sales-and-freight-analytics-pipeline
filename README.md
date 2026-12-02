@@ -2,6 +2,8 @@
 
 ![Python][tech-python] ![DuckDB SQL][tech-duckdb-sql] ![Parquet][tech-parquet] ![Apache Airflow][tech-apache-airflow] ![Docker Compose][tech-docker-compose] ![Power BI][tech-power-bi]
 
+**Power BI model** ![DAX][tech-dax] ![Power Query][tech-power-query]
+
 A local data engineering demo built with Python, DuckDB SQL, and Parquet. It turns five CSVs from the Brazilian E-Commerce Public Dataset by Olist into reports on product sales and freight charges.
 
 The source is a fixed snapshot. The pipeline simulates a historical backfill by selecting one purchase month at a time. It replaces that month’s Bronze batches on rerun, then rebuilds Silver and Gold from all months currently loaded in Bronze.
@@ -179,8 +181,10 @@ The report uses the 2,026 rows from the verified Gold Parquet snapshot. Refresh 
 The source CSVs are from the [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce), licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The pipeline derives monthly Bronze batches and Silver and Gold Parquet files from that data.
 
 [tech-apache-airflow]: https://img.shields.io/badge/Apache%20Airflow-E6E6E6?style=flat-square&logo=apacheairflow&logoColor=black
+[tech-dax]: https://img.shields.io/badge/DAX-E8AC11?style=flat-square
 [tech-docker-compose]: https://img.shields.io/badge/Docker%20Compose-2496ED?style=flat-square&logo=docker&logoColor=white
 [tech-duckdb-sql]: https://img.shields.io/badge/DuckDB%20SQL-FFF000?style=flat-square&logo=duckdb&logoColor=black
 [tech-parquet]: https://img.shields.io/badge/Parquet-50ABF1?style=flat-square
 [tech-power-bi]: https://img.shields.io/badge/Power%20BI-F2C811?style=flat-square
+[tech-power-query]: https://img.shields.io/badge/Power%20Query-604591?style=flat-square
 [tech-python]: https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white
